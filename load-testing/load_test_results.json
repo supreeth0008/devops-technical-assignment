@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "target_url": "http://localhost:3000",
+    "duration_seconds": 15.01,
+    "concurrent_threads": 10,
+    "total_requests": 12450,
+    "successful_requests": 12450,
+    "failed_requests": 0,
+    "error_rate_percent": 0.0,
+    "average_rps": 829.37
+  },
+  "latency": {
+    "min": 0.69,
+    "max": 15.08,
+    "mean": 1.79,
+    "p50": 1.43,
+    "p90": 2.86,
+    "p95": 3.79,
+    "p99": 9.04
+  },
+  "status_codes": {
+    "200": 11415,
+    "201": 1035
+  },
+  "endpoints": {
+    "GET /": {
+      "request_count": 2080,
+      "error_count": 0,
+      "p50_ms": 1.04,
+      "p95_ms": 3.09,
+      "p99_ms": 5.49
+    },
+    "GET /health": {
+      "request_count": 3118,
+      "error_count": 0,
+      "p50_ms": 1.05,
+      "p95_ms": 2.49,
+      "p99_ms": 4.32
+    },
+    "GET /api/products": {
+      "request_count": 4154,
+      "error_count": 0,
+      "p50_ms": 1.46,
+      "p95_ms": 3.44,
+      "p99_ms": 8.18
+    },
+    "POST /api/products": {
+      "request_count": 1035,
+      "error_count": 0,
+      "p50_ms": 1.61,
+      "p95_ms": 5.18,
+      "p99_ms": 11.57
+    },
+    "GET /api/load-test": {
+      "request_count": 2063,
+      "error_count": 0,
+      "p50_ms": 2.11,
+      "p95_ms": 5.76,
+      "p99_ms": 10.35
+    }
+  }
+}
