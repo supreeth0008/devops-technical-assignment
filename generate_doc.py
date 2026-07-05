@@ -39,7 +39,7 @@ def create_styled_table(doc, rows, cols, col_widths=None):
                 
     return table
 
-def add_callout_box(doc, text, title="💡 ENGINEERING NOTE"):
+def add_callout_box(doc, text, title="ENGINEERING NOTE"):
     table = doc.add_table(rows=1, cols=1)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     cell = table.cell(0, 0)
@@ -132,7 +132,7 @@ def build_report():
     add_callout_box(
         doc,
         "By leveraging AWS Free Tier resources (t3.micro, 30 GB EBS gp3 storage, 5 GB S3 standard storage, and HTTP API Gateway v2), the entire production architecture operates at $0.00 while maintaining high availability, automated healing via systemd, and complete cloud observability.",
-        "💰 ZERO-COST ENTERPRISE DESIGN"
+        "ZERO-COST ENTERPRISE DESIGN"
     )
 
     # 2. System Architecture & Diagram

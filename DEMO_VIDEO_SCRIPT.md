@@ -6,7 +6,7 @@
 
 ---
 
-## 🎬 Pre-Recording Checklist (Prepare 5 Minutes Before Recording)
+## Pre-Recording Checklist (Prepare 5 Minutes Before Recording)
 
 1. **Terminal Setup:** Open two terminal windows side-by-side or tabs:
    * **Tab 1 (Control Workstation):** In `/home/user/aws-devops-assignment` ready to run git, curl, and python load tests.
@@ -21,7 +21,7 @@
 
 ---
 
-## 📹 Video Walkthrough Script & Scene Breakdown
+## Video Walkthrough Script & Scene Breakdown
 
 ### Scene 1: Introduction & Architecture Overview (0:00 – 1:30)
 * **Visual:** Open `README.md` or display `assets/architecture_diagram.svg` on screen.
@@ -74,7 +74,7 @@
 
 ---
 
-## 💡 Quick Tips for a Flawless Recording
+## Quick Tips for a Flawless Recording
 * **Speak confidently and steadily:** Don't rush through the technical terms. Let the visual diagrams stay on screen long enough for the viewer to read them.
 * **Hide sensitive data:** Make sure no personal AWS keys or account numbers are displayed prominently if recording from a shared environment.
 * **Keep it under 10 minutes:** The evaluation instructions specify a 5–10 minute limit. Following the script above will naturally land you right around 7 to 8 minutes!

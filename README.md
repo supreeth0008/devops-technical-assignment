@@ -6,7 +6,7 @@
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 This repository contains the complete Infrastructure as Code (IaC), application source code, automated CI/CD workflows, monitoring dashboards, and load testing suites for a high-availability production-like web service deployed on AWS Free Tier.
 
@@ -19,7 +19,7 @@ The architecture evaluates foundational DevOps competencies:
 
 ---
 
-## 🗂️ Repository Structure
+## Repository Structure
 
 ```text
 aws-devops-assignment/
@@ -62,7 +62,7 @@ aws-devops-assignment/
 
 ---
 
-## ⚡ Quick Start Guide
+## Quick Start Guide
 
 ### 1. Provision Infrastructure
 ```bash
@@ -96,7 +96,7 @@ terraform destroy -auto-approve
 
 ---
 
-## 📐 Architecture & Security Summary
+## Architecture & Security Summary
 
 The system architecture is illustrated below (refer to `assets/architecture_diagram.svg` for the visual SVG schematic):
 
@@ -108,14 +108,14 @@ The system architecture is illustrated below (refer to `assets/architecture_diag
 
 ---
 
-## 🏆 Evaluation Criteria Checklist
+## Evaluation Criteria Checklist
 
 | Criterion | Weight | Implementation Details | Status |
 | :--- | :---: | :--- | :---: |
-| **Infrastructure** | 20% | Modular Terraform IaC deploying VPC, Subnets, EC2, S3, and HTTP API Gateway v2 within Free Tier limits. | ✅ Completed |
-| **CI/CD** | 20% | GitHub Actions pipeline performing automated linting, Jest unit tests, TF validation, and zero-downtime SSM deployment. | ✅ Completed |
-| **Security** | 15% | Least-privilege IAM roles, encrypted S3 storage, public access block, strict security groups, and SSM session access. | ✅ Completed |
-| **Monitoring** | 15% | CloudWatch Agent setup, structured JSON logs, custom metric filters, automated observability dashboard, and CPU/Error alarms. | ✅ Completed |
-| **Load Testing** | 15% | Comprehensive test suite (k6, Locust, Python), measuring p50/p95/p99 latency, RPS throughput, and bottleneck analysis. | ✅ Completed |
-| **Documentation & Demo** | 10% | Professional Markdown guides, architecture SVG diagram, video walkthrough script, and formatted Word (.docx) report. | ✅ Completed |
-| **Best Practices** | 5% | Idempotent Terraform, graceful server shutdown, structured JSON logging, systemd service management, and zero-cost design. | ✅ Completed |
+| **Infrastructure** | 20% | Modular Terraform IaC deploying VPC, Subnets, EC2, S3, and HTTP API Gateway v2 within Free Tier limits. | Completed |
+| **CI/CD** | 20% | GitHub Actions pipeline performing automated linting, Jest unit tests, TF validation, and zero-downtime SSM deployment. | Completed |
+| **Security** | 15% | Least-privilege IAM roles, encrypted S3 storage, public access block, strict security groups, and SSM session access. | Completed |
+| **Monitoring** | 15% | CloudWatch Agent setup, structured JSON logs, custom metric filters, automated observability dashboard, and CPU/Error alarms. | Completed |
+| **Load Testing** | 15% | Comprehensive test suite (k6, Locust, Python), measuring p50/p95/p99 latency, RPS throughput, and bottleneck analysis. | Completed |
+| **Documentation & Demo** | 10% | Professional Markdown guides, architecture SVG diagram, video walkthrough script, and formatted Word (.docx) report. | Completed |
+| **Best Practices** | 5% | Idempotent Terraform, graceful server shutdown, structured JSON logging, systemd service management, and zero-cost design. | Completed |
