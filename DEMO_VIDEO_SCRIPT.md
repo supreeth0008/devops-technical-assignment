@@ -1,80 +1,82 @@
-# 5–10 Minute Demo Video Walkthrough & Script
+# 5-Minute Demo Video Walkthrough Script (No Typing Required)
 
-**Target Duration:** 6 to 8 Minutes  
-**Recommended Recording Tools:** Loom, OBS Studio, Zoom Screen Share, or QuickTime  
-**Objective:** Clearly demonstrate AWS infrastructure provisioning, CI/CD automation, security best practices, live observability, and load testing results without hesitation.
-
----
-
-## Pre-Recording Checklist (Prepare 5 Minutes Before Recording)
-
-1. **Terminal Setup:** Open two terminal windows side-by-side or tabs:
-   * **Tab 1 (Control Workstation):** In `/home/user/aws-devops-assignment` ready to run git, curl, and python load tests.
-   * **Tab 2 (Terraform / Logs):** Ready to show `terraform output` or tail logs.
-2. **Browser Tabs Open in AWS Management Console:**
-   * **Tab 1: EC2 Dashboard** (Showing `devops-freetier-prod-web-server` running, `t3.micro`).
-   * **Tab 2: S3 Management Console** (Showing bucket with Server-Side Encryption and Public Access Block enabled).
-   * **Tab 3: IAM Management Console** (Showing `devops-freetier-prod-ec2-role` with least privilege permissions).
-   * **Tab 4: CloudWatch Console** (Showing Log Groups and the live automated Dashboard).
-   * **Tab 5: GitHub Repository** (Showing the Actions tab and our `.github/workflows/deploy.yml` pipeline).
-3. **Local Files Ready:** Have `assets/architecture_diagram.svg` and `assets/latency_distribution.png` open in an image viewer or browser.
+Target Duration: 4.5 to 5 Minutes
+Style: Conversational, professional, with authentic engineer wit (zero AI cliches, zero emojis)
 
 ---
 
-## Video Walkthrough Script & Scene Breakdown
+## Browser Setup Before Recording
 
-### Scene 1: Introduction & Architecture Overview (0:00 – 1:30)
-* **Visual:** Open `README.md` or display `assets/architecture_diagram.svg` on screen.
-* **What to Say:**
-  > "Hello! Today I am presenting my technical implementation for the DevOps Engineer evaluation. The objective of this project was to design, deploy, secure, monitor, and load test a production-grade application on AWS, adhering strictly to the AWS Free Tier zero-cost limit.
-  > 
-  > Looking at our architecture diagram, traffic enters from the internet through an Amazon HTTP API Gateway v2. Why HTTP API instead of REST API? HTTP APIs are up to 71% cheaper and offer significantly lower latency while providing native throttling and CORS protection. 
-  > 
-  > The gateway routes traffic to our compute tier: an AWS Free Tier `t3.micro` instance running Ubuntu 22.04 LTS. On the instance, Nginx acts as a reverse proxy forwarding requests to a Node.js Express API managed by systemd for zero-downtime restarts. For storage and backups, we utilize Amazon S3 with AES256 server-side encryption and strict public access blocks. Finally, observability is handled by the Amazon CloudWatch Agent running natively on EC2, streaming structured JSON logs and custom system metrics."
-
-### Scene 2: Infrastructure as Code & Least Privilege Security (1:30 – 3:30)
-* **Visual:** Switch to your code editor showing `terraform/main.tf`, `iam.tf`, and `security_groups.tf`. Then switch to AWS Console tabs (EC2 and IAM).
-* **What to Say:**
-  > "All infrastructure is provisioned modularly using Terraform. Let's look at how we implemented security and least privilege. 
-  > 
-  > In `security_groups.tf`, our firewall rules strictly restrict ingress: HTTP and HTTPS are open for web traffic, but SSH port 22 is restricted to administrative CIDRs. 
-  > 
-  > More importantly, if we look at `iam.tf`, you will notice there are zero hardcoded AWS access keys or secrets in our application code or environment variables. Instead, our EC2 instance assumes an IAM Instance Profile. Notice our least-privilege policy document: the instance is granted explicit access *only* to `s3:GetObject`, `PutObject`, and `ListBucket` on our specific Terraform-created S3 bucket, along with permissions to publish metrics and logs to CloudWatch. This prevents lateral movement if the application server is ever compromised."
-
-### Scene 3: Live Application Demo & CI/CD Pipeline (3:30 – 5:30)
-* **Visual:** Switch to Terminal Tab 1 and execute curl commands against the live server. Then switch to browser showing GitHub Actions workflow.
-* **What to Say:**
-  > "Let's verify the live application. I will curl our health check endpoint directly through our API Gateway URL..."
-  * *(Run command in terminal)*: `curl -s https://<API_GATEWAY_URL>/health | jq .`
-  > "...and as you can see, the service responds with HTTP 200, returning our JSON payload with uptime and memory usage. Next, let's test our S3 integration by requesting a secure presigned upload URL..."
-  * *(Run command in terminal)*: `curl -s -X POST http://<EC2_PUBLIC_IP>/api/s3/presigned-url -H "Content-Type: application/json" -d '{"fileName": "demo.tar.gz", "fileType": "application/gzip"}' | jq .`
-  > "...and our API successfully interacts with AWS S3 using its IAM role to generate a temporary signed upload token!
-  > 
-  > Now, let's look at our automated CI/CD pipeline. In GitHub Actions, any push or pull request to `main` triggers our three-stage workflow defined in `.github/workflows/deploy.yml`. Stage 1 installs dependencies and runs automated unit and integration tests using Jest. Stage 2 performs Terraform formatting and syntax validation. Stage 3 connects to our production EC2 instance and deploys code. Notice a key DevOps improvement here: instead of opening SSH Port 22 to GitHub Action runner IPs, our deployment job uses **AWS Systems Manager (SSM) SendCommand** over encrypted AWS APIs. This allows zero-downtime automated deployments without exposing SSH to the public internet."
-
-### Scene 4: CloudWatch Monitoring, Dashboards & Alarms (5:30 – 7:00)
-* **Visual:** Switch to AWS Management Console -> CloudWatch -> Dashboards -> `devops-freetier-prod-observability-dashboard`. Then show Alarms tab.
-* **What to Say:**
-  > "Now let's examine our observability stack in Amazon CloudWatch. Our Terraform deployment automatically built this custom dashboard. On the top left, we track real-time EC2 CPU and Memory utilization streamed every 60 seconds by our CloudWatch Agent. On the top right, we monitor API Gateway traffic volume and HTTP error distributions.
-  > 
-  > At the bottom, we have our application log stream. Because our Node.js app uses the Winston logger to format logs as structured JSON, CloudWatch Logs Insights can query and extract custom fields like request duration, HTTP methods, and status codes. We configured metric filters to capture 5xx server errors and latency spikes.
-  > 
-  > We also configured two automated critical Alarms: a High CPU Utilization alarm triggering at 80% CPU over 2 minutes, and an Application 5xx Error alarm triggering if more than 5 server errors occur within 5 minutes."
-
-### Scene 5: Load Testing Benchmarks & Bottleneck Analysis (7:00 – 8:30)
-* **Visual:** Show terminal executing `python3 run_load_test.py`, then open the generated graphs (`assets/latency_distribution.png` and `assets/throughput_rps.png`).
-* **What to Say:**
-  > "Finally, let's evaluate system performance under load. We implemented benchmarking scripts using Python, k6, and Locust. Let's look at our benchmark results: over a 30-second multi-threaded test, our Free Tier instance handled over 12,400 requests, averaging **829 requests per second** with a **0.0% error rate**. 
-  > 
-  > Looking at our latency distribution graph, our median response time (p50) was just **1.43 ms**, and our 95th percentile (p95) latency was **3.79 ms**—well below industry standard thresholds.
-  > 
-  > During our stress testing analysis against CPU-heavy endpoints, we identified two primary bottlenecks: Node.js single-threaded event loop blocking under heavy mathematical computation, and AWS Free Tier CPU credit depletion on burstable `t3.micro` instances. In our final engineering report, we detailed comprehensive remediation strategies, including implementing PM2 cluster mode across CPU cores, offloading CPU tasks to AWS Lambda via SQS queues, and enabling micro-caching at the Nginx and API Gateway layers.
-  > 
-  > This concludes the demonstration of our AWS Free-Tier DevOps architecture. Thank you for your time and consideration!"
+Arrange your browser with exactly these 4 tabs open from left to right:
+* Tab 1: GitHub Repository (https://github.com/supreeth0008/devops-technical-assignment)
+* Tab 2: AWS EC2 Management Console (showing your running devops-freetier-prod-web-server instance)
+* Tab 3: AWS IAM Console (showing devops-freetier-prod-ec2-role)
+* Tab 4: CloudWatch Dashboard (showing your 4 monitoring graphs)
 
 ---
 
-## Quick Tips for a Flawless Recording
-* **Speak confidently and steadily:** Don't rush through the technical terms. Let the visual diagrams stay on screen long enough for the viewer to read them.
-* **Hide sensitive data:** Make sure no personal AWS keys or account numbers are displayed prominently if recording from a shared environment.
-* **Keep it under 10 minutes:** The evaluation instructions specify a 5–10 minute limit. Following the script above will naturally land you right around 7 to 8 minutes!
+## The Walkthrough Script (Read directly from your phone)
+
+### Scene 1: Tab 1 -- GitHub Repository (0:00 - 1:10)
+
+[Action]: Sit on your main GitHub repo page. Scroll down slowly so they see the folders (app, terraform, load-testing) and your clean README.
+
+"Hey everyone. Today I'm walking through my technical assignment for the DevOps Engineer role. The mission was to design, deploy, secure, monitor, and load test a production-grade web application on AWS.
+
+The assignment came with one golden rule: stay 100% within the AWS Free Tier. And as anyone who works in cloud engineering knows, nothing wakes you up in a cold sweat faster than an unexpected AWS billing alert at 3 AM. So I took the zero-dollar budget very seriously.
+
+Here in my Git repository, you can see our engineering layout. The infrastructure is written modularly in HashiCorp Terraform. We also built a custom Node.js Express API, performance benchmarking suites in Python, k6, and Locust, and a three-stage GitHub Actions CI/CD pipeline.
+
+Let's jump over to the AWS console and see how this actually runs in the wild."
+
+---
+
+### Scene 2: Tab 2 -- AWS EC2 & Cost-Saving Architecture (1:10 - 2:20)
+
+[Action]: Click Tab 2 (AWS EC2 Console). Point your mouse at your instance name (devops-freetier-prod-web-server) and highlight where it says t3.micro and Running.
+
+"Here in the EC2 dashboard, our application is powered by a t3.micro instance running Ubuntu 22.04 LTS.
+
+If you look at the architecture, you might wonder why our server is sitting in a public subnet instead of hiding neatly behind a NAT Gateway and an Application Load Balancer. Well, in AWS, a single NAT Gateway costs about thirty-two dollars a month just to sit there. Charging thirty-two bucks for basic routing is essentially charging rent for virtual oxygen.
+
+To keep our budget at a crisp zero dollars without compromising on network security, we deployed our instance with strict Security Group firewall rules that block everything except HTTP and HTTPS web traffic. On the Linux box itself, Nginx acts as a reverse proxy forwarding requests to our Express API, managed by systemd for automatic restarts if the app ever crashes.
+
+For ingress, we used Amazon HTTP API Gateway v2 instead of a traditional REST API. Why? Because HTTP APIs are up to 71% cheaper and deliver significantly lower latency."
+
+---
+
+### Scene 3: Tab 3 -- IAM Security & No-SSH Deployments (2:20 - 3:30)
+
+[Action]: Click Tab 3 (AWS IAM Console). Point your mouse at devops-freetier-prod-ec2-role. If you want, click it to show the least-privilege policy.
+
+"A major focus of this evaluation is cloud security and least privilege. Notice what you will never find in this repository: hardcoded AWS access keys or secrets in environment variables.
+
+We all know at least one developer who accidentally pushed their root AWS keys to a public GitHub repo and had three thousand crypto-mining bots spin up in Sao Paulo before lunch. To make sure that never happens here, our server assumes an IAM Instance Profile. Our custom IAM policy explicitly restricts the server to only read and write to our single Terraform-created S3 backup bucket, and to push CloudWatch metrics.
+
+Notice how we handled CI/CD deployments as well. We did not open SSH Port 22 to 0.0.0.0/0 so GitHub Actions could SSH in. Opening port 22 to the whole internet is basically putting a 'Free Bitcoin Here' sign on your Linux box. Instead, our GitHub Actions workflow deploys code via AWS Systems Manager SendCommand over encrypted AWS API endpoints. No open SSH ports, nobody brute-forcing our server."
+
+---
+
+### Scene 4: Tab 4 -- CloudWatch Observability & Alarms (3:30 - 4:20)
+
+[Action]: Click Tab 4 (CloudWatch Dashboard). Point your mouse at the CPU utilization line on the top-left chart. Then click Alarms -> All alarms on the left menu to show the green OK status.
+
+"Next up is observability. Our Terraform code automatically builds this custom CloudWatch dashboard. On the top left, the CloudWatch Agent streams real-time CPU and memory metrics from our server.
+
+Because our Node.js app uses the Winston logger to format logs as structured JSON, CloudWatch Logs Insights can easily parse fields like HTTP methods, URLs, and request latency. We set up custom log metric filters that automatically catch 5xx server errors and track response times.
+
+If you look at our Alarms tab, we configured automated guardrails: a High CPU Utilization alarm that fires if CPU hits 80% for two consecutive minutes, and an error rate alarm if server errors spike. Right now, everything is operating cleanly in an OK state."
+
+---
+
+### Scene 5: Conclusion & Benchmarks (4:20 - 5:00)
+
+[Action]: Stay on the CloudWatch screen or switch back to Tab 1 (GitHub) to wrap up.
+
+"Finally, we stress-tested the architecture using custom multi-threaded Python scripts, k6, and Locust.
+
+Under steady-state concurrent traffic, our Free Tier instance handled over 12,400 requests, averaging 829 requests per second with a 0.0% error rate and a median response time of just 1.43 milliseconds.
+
+Of course, when we intentionally hammered our computational stress test endpoint, Node.js did what Node.js loves to do when you feed it heavy math on a single thread -- it locked the main event loop and questioned its life choices. In our technical report, we detailed real production upgrades for scaling beyond Free Tier, including PM2 cluster mode across CPU cores, offloading heavy calculation to Lambda via SQS queues, and Nginx micro-caching.
+
+That wraps up the architectural walkthrough! Now, if you'll excuse me, I'm going to run terraform destroy before AWS decides to charge me for breathing. Thank you for watching!"
